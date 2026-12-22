@@ -22,6 +22,12 @@ def on_page_content(html, page, **kwargs):
     if not page.meta.get("pdf"):
         return html
     soup = BeautifulSoup(html, "html.parser")
+    # The shop blocks cross-origin embedding of the Grande overview photo.
+    # Keep its product link and caption in print without fetching the image.
+    if page.file.src_uri == "guides/color-kit-grande/index.md":
+        for image in soup.select('a > img[src^="https://thingpulse.com/wp-content/uploads/"]'):
+            image.replace_with(image.get("alt") or "Color Kit Grande")
+
     # Tabs need their labels as headings once every panel is visible in print.
     for tabs in soup.select(".tabbed-set"):
         labels = tabs.select(".tabbed-labels label")
