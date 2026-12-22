@@ -3,7 +3,7 @@
 ![ESPGateway Ethernet LTE](../img/guides/espgateway-ethernet-lte/espgateway-ethernet-lte.png)
 
 !!! warning "Vorläufige Anleitung — Entwurf zur technischen Prüfung"
-    Version 0.11, 9. November 2026. Technische Daten, Bedienung und regulatorische Angaben müssen für die Serienhardware und -firmware bestätigt werden. **OFFEN** kennzeichnet Informationen, die vor der Auslieferung mit einem verkauften Produkt ergänzt werden müssen. Dieser Entwurf bestätigt weder eine FCC-Zulassung noch die EU-Konformität.
+    Version 0.12, 22. Dezember 2026. Technische Daten, Bedienung und regulatorische Angaben müssen für die Serienhardware und -firmware bestätigt werden. **OFFEN** kennzeichnet Informationen, die vor der Auslieferung mit einem verkauften Produkt ergänzt werden müssen. Dieser Entwurf bestätigt weder eine FCC-Zulassung noch die EU-Konformität.
 
 > FCC-SDoC-Prüfumfang: Nur Produktidentifikation, Betrieb/Prüfkonfiguration und anwendbare FCC-Angaben sind Einreichungspunkte. Allgemeine offene Produktdetails sind keine SDoC-Anforderungen, sofern Intertek sie nicht ausdrücklich verlangt. Funkmodul-Integrationsbedingungen werden separat geprüft.
 
@@ -27,6 +27,16 @@ Diese Anleitung gilt für das ThingPulse ESPGateway Ethernet LTE. Vergleiche vor
 | Produktsupport | [ThingPulse-Support](../support.md) |
 | Anleitung | <https://docs.thingpulse.com/guides/espgateway-ethernet-lte/> |
 
+### Typenschild auf der Unterseite {#nameplate}
+
+Das vorgesehene Typenschild (48 × 28 mm) passt auf die Unterseite des Gehäuses. Es enthält die Artikelnummer des LTE-Modells und die Nenndaten des USB-C-Eingangs (**5 V DC, 2 A**).
+
+![Typenschild des ESPGateway Ethernet LTE mit SKU 7649998893091 und USB-C-Eingang 5 V DC, 2 A](../img/guides/espgateway-ethernet-lte/nameplate.svg){ width="384" }
+
+[Entwurf des Typenschilds öffnen (SVG)](../img/guides/espgateway-ethernet-lte/nameplate.svg)
+
+**OFFEN** — Vor dem Druck der Serienetiketten die Nenndaten am fertig montierten Gateway prüfen und die erforderlichen Kennzeichnungen der Funkmodule und regulatorischen Hinweise bestätigen.
+
 ## Bestimmungsgemässe Verwendung und Lieferumfang {#intended-use}
 
 Das ESPGateway Ethernet LTE ist ein programmierbares Gateway zur Kommunikation mit WLAN- oder Bluetooth-Low-Energy-(BLE)-Geräten über das ESP32-Modul und zur Übertragung ihrer Daten über LTE an ein Backend. Es richtet sich an Nutzer, die eigene Anwendungsfirmware entwickeln und installieren können.
@@ -47,14 +57,16 @@ Die Stromversorgung erfolgt ausschliesslich über USB-C. Batteriebetrieb und Str
 
 ## Technische Daten {#technical-specifications}
 
-Die Bauteilbezeichnungen stammen aus Schaltplanrevision 1.0.3 vom 2026-08-30, ausser der LTE-Baugruppe: Diese folgt der von ThingPulse bestätigten Lieferantenauswahl. Die Platinenbeschriftung nennt die Unterstützung zweier Modemfamilien; sie identifiziert nicht das bestückte Modem. Die LTE-Bezeichnung im Schaltplan muss mit der ausgewählten Baugruppe in der Serien-BOM abgeglichen werden; die Modulbeschriftung muss zum Prüfmuster passen.
+[Schaltplan herunterladen (PDF, 3 Seiten)](../img/guides/espgateway-ethernet-lte/ESPGateway-Ethernet-LTE-v1.0.3.pdf)
+
+Der Schaltplan vom 4. November 2026 (Revision 1.0.3) bezeichnet die LTE-Baugruppe A7670G als U6. Auf der Platine steht weiterhin das Datum `2026/08/30`. Da die Platine sowohl SIM760x- als auch A7670x-Baugruppen unterstützt, lässt sich das eingebaute Modem anhand der Modulbeschriftung bestimmen.
 
 | Parameter | Bekannte Angaben und offene Bestätigungen |
 | --- | --- |
-| Stromversorgung | 5 V DC, 2 A ausschliesslich über USB-C; kein Batterie- oder PoE-Betrieb. |
+| Stromversorgung | 5 V DC, 2 A ausschliesslich über USB-C (Entwurf des [Typenschilds](#nameplate)). SW1 schaltet die 5-V-Versorgung der LTE-Baugruppe (U6, Pin 5) und des 3,3-V-Reglers (Q2). |
 | Externes Netzteil und Kabel | Nicht enthalten; USB-Netzteil mit 5 V DC und mindestens 2 A Ausgangsstrom verwenden. **OFFEN** — Sicherheitsmerkmale und zulässige Kabelgrenzen |
 | Ethernet | RJ45 (J1, HR911105A), LAN8720A-CP-TR-Controller (U1). Keine Stromversorgung über PoE; **OFFEN** — unterstützte Übertragungsraten. |
-| LTE-Baugruppe | [AND-Global BK-A7670G](https://www.and-global.com/list_23/662.html), laut Angebot mit SIMCom A7670G-LLSE (LTE Cat 1). Fotografierte Baugruppe: SIMCom A7670G, P/N S2-10AZT-Z33CL, Trägerplatine BKP-7670 V3; FCC-ID-Aufdruck 2AJYU-8BAE003. **OFFEN** — LLSE-Lieferantenangabe mit bestückter Teilenummer abgleichen, Abdeckung der Serienvariante und Prüfung der Zulassungsunterlagen. Laut Nutzer entsprechen die fotografierten Module und Antennen dem Intertek-Prüfmuster. |
+| LTE-Baugruppe | [AND-Global BK-A7670G](https://www.and-global.com/list_23/662.html), laut Angebot mit SIMCom A7670G-LLSE (LTE Cat 1). Fotografierte Baugruppe: SIMCom A7670G, P/N S2-10AZT-Z33CL, Trägerplatine BKP-7670 V3; FCC-ID-Aufdruck 2AJYU-8BAE003. **OFFEN** — LLSE-Lieferantenangabe mit bestückter Teilenummer abgleichen, Abdeckung der Serienvariante und Prüfung der Zulassungsunterlagen. Die fotografierten Module und Antennen entsprechen dem Intertek-Prüfmuster. |
 | WLAN-/Bluetooth-Modul | ESP32-WROVER-IE fotografiert; FCC-ID-Aufdruck 2AC7Z-ESP32WROVERE. Schaltplan: ESP32-WROVER-IE-N16R8 (U3). **OFFEN** — vollständiger Bestellcode/Zuordnung zum Serien- und Prüfmuster, Prüfung der Zulassung und aktivierte Firmwaremodi. |
 | USB-UART-Brücke | CH9102F (U5), mit den USB-C-Datenleitungen verbunden |
 | Anzeigen und Bedienelemente | Vier WS2812E-V5-LEDs (LED1–LED4); Farben, Muster und Bedeutungen der LEDs werden vom Firmwareentwickler festgelegt. Netzschalter SW1 und ein Taster an GPIO4. Der Taster hat in der ausgelieferten Selbsttest-Firmware keine Funktion. |
@@ -85,7 +97,7 @@ Das Gateway verwendet eine interne Mobilfunk-Folienantenne und eine externe 2,4-
 | Regionale Beschränkungen und gleichzeitiger Sendebetrieb | **OFFEN** — zulässige Länder, Funkkombinationen und Installationsbeschränkungen bestimmen |
 | HF-Exposition und Abstand zwischen Antennen und Personen | **OFFEN** — abschliessende Bewertung und Zulassungsbedingungen verwenden; kein pauschaler Mindestabstand angegeben |
 
-Das LLSE-Datenblatt nennt keine HF-Ausgangsleistung. Es wurde kein Wert einer anderen A7670G-Hardwarerevision übernommen. Auch Versorgungsspannungs- und Temperaturgrenzen des Moduls sind keine Nenndaten des fertigen Gateways; die festgelegten USB-C-Eingangsnenndaten sind 5 V DC, 2 A; die Betriebsgrenzen im Gehäuse müssen noch bestätigt werden.
+Das LLSE-Datenblatt nennt keine HF-Ausgangsleistung. Es wurde kein Wert einer anderen A7670G-Hardwarerevision übernommen. Auch Versorgungsspannungs- und Temperaturgrenzen des Moduls sind keine Nenndaten des fertigen Gateways. Die vorgesehenen USB-C-Nenndaten stehen auf dem [Typenschild](#nameplate). Die Betriebsgrenzen im Gehäuse müssen noch bestätigt werden.
 
 ## Sicherheit und Installation {#safety}
 
@@ -161,4 +173,5 @@ Die LED-Bedeutungen sind anwendungsspezifisch; beachte die Dokumentation deines 
 
 | Version | Datum | Umfang |
 | --- | --- | --- |
+| 0.12 | 2026-12-22 | Entwurf des Typenschilds und Schaltplan ergänzt, Stromversorgung und Bezeichnung der A7670G-Baugruppe aktualisiert. |
 | 0.9 | 2026-10-12 | Vorläufige Anleitung mit Produktidentifikation, Hardware- und Funkangaben, bestimmungsgemässer Verwendung, nutzerentwickelter Firmware und Sicherheit; weitere Seriendaten und regulatorische Prüfung offen |
