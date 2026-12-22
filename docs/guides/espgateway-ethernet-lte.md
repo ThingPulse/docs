@@ -3,7 +3,7 @@
 ![ESPGateway Ethernet LTE](../img/guides/espgateway-ethernet-lte/espgateway-ethernet-lte.png)
 
 !!! warning "Pre-release manual — draft for technical review"
-    Revision 0.11, 9 November 2026. Product specifications, operating instructions and regulatory statements are awaiting confirmation for the production hardware and firmware. **PENDING** identifies information that must be completed before this manual accompanies a sold product. This draft does not establish FCC authorization or EU conformity.
+    Revision 0.12, 22 December 2026. Product specifications, operating instructions and regulatory statements are awaiting confirmation for the production hardware and firmware. **PENDING** identifies information that must be completed before this manual accompanies a sold product. This draft does not establish FCC authorization or EU conformity.
 
 > FCC SDoC review scope: Only product identification, operation/test configuration and applicable FCC information are submission blockers. General product-detail placeholders below are not SDoC requirements unless Intertek specifically requests them. Radio-module integration conditions are reviewed separately.
 
@@ -27,6 +27,16 @@ This manual covers the ThingPulse ESPGateway Ethernet LTE. Match the model and h
 | Product support | [ThingPulse support](../support.md) |
 | Manual | <https://docs.thingpulse.com/guides/espgateway-ethernet-lte/> |
 
+### Bottom nameplate {#nameplate}
+
+The proposed 48 × 28 mm label fits on the underside of the enclosure. It identifies the LTE model by SKU and shows the USB-C input rating of **5 V DC, 2 A**.
+
+![ESPGateway Ethernet LTE bottom label showing SKU 7649998893091 and USB-C input 5 V DC, 2 A](../img/guides/espgateway-ethernet-lte/nameplate.svg){ width="384" }
+
+[Open the nameplate artwork (SVG)](../img/guides/espgateway-ethernet-lte/nameplate.svg)
+
+**PENDING** — Verify the input rating on the assembled gateway and confirm the required radio module markings and regulatory notices before printing production labels.
+
 ## Intended use and package contents {#intended-use}
 
 The ESPGateway Ethernet LTE is a programmable gateway for communicating with Wi-Fi or Bluetooth Low Energy (BLE) devices through its ESP32 module and uploading their data over LTE to a backend. It is intended for users who can develop and install their own application firmware.
@@ -47,14 +57,16 @@ USB-C is the only power source. Battery power and Power over Ethernet (PoE) are 
 
 ## Technical specifications {#technical-specifications}
 
-Component designations come from schematic revision 1.0.3, dated 2026-08-30, except the LTE assembly, which follows the supplier selection confirmed by ThingPulse. The PCB marking describes support for two modem families; it does not identify the fitted modem. Reconcile the schematic LTE designation with the selected assembly in the production BOM; module markings must match the certification sample.
+[Download the circuit schematic (PDF, 3 pages)](../img/guides/espgateway-ethernet-lte/ESPGateway-Ethernet-LTE-v1.0.3.pdf)
+
+The schematic dated 2026-11-04 (revision 1.0.3) identifies the A7670G LTE assembly as U6. The PCB date marking remains `2026/08/30`. The PCB supports both SIM760x and A7670x assemblies, so check the fitted module to identify the modem.
 
 | Parameter | Known information and remaining confirmation |
 | --- | --- |
-| Power input | 5 V DC, 2 A via USB-C only; no battery or PoE power. |
+| Power input | 5 V DC, 2 A via USB-C only (proposed [nameplate](#nameplate) rating). SW1 switches the 5 V supply to the LTE assembly (U6, pin 5) and the 3.3 V regulator (Q2). |
 | External power supply and cable | Not included; use a 5 V DC USB power supply capable of at least 2 A. **PENDING** — safety characteristics and approved cable limits |
 | Ethernet | RJ45 (J1, HR911105A), LAN8720A-CP-TR controller (U1). PoE power is not supported; **PENDING** — supported data rates. |
-| LTE assembly | [AND-Global BK-A7670G](https://www.and-global.com/list_23/662.html), listed with SIMCom A7670G-LLSE (LTE Cat 1). Photographed assembly: SIMCom A7670G, P/N S2-10AZT-Z33CL, carrier marked BKP-7670 V3; FCC ID marking 2AJYU-8BAE003. **PENDING** — reconcile LLSE supplier designation with fitted part number, production-variant coverage and review approval documents. The user confirms the photographed modules and antennas match the Intertek sample. |
+| LTE assembly | [AND-Global BK-A7670G](https://www.and-global.com/list_23/662.html), listed with SIMCom A7670G-LLSE (LTE Cat 1). Photographed assembly: SIMCom A7670G, P/N S2-10AZT-Z33CL, carrier marked BKP-7670 V3; FCC ID marking 2AJYU-8BAE003. **PENDING** — reconcile LLSE supplier designation with fitted part number, production-variant coverage and review approval documents. The photographed modules and antennas match the sample supplied to Intertek. |
 | Wi-Fi / Bluetooth module | ESP32-WROVER-IE photographed; FCC ID marking 2AC7Z-ESP32WROVERE. Schematic specifies ESP32-WROVER-IE-N16R8 (U3). **PENDING** — full ordering-suffix/production-sample match, grant review and enabled firmware modes. |
 | USB-to-UART bridge | CH9102F (U5), connected to the USB-C data lines |
 | Indicators and controls | Four WS2812E-V5 LEDs (LED1–LED4); LED colours, patterns and meanings are defined by the firmware implementer. Power switch SW1 and a button wired to GPIO4. The button has no function in the shipped self-test firmware. |
@@ -85,7 +97,7 @@ The gateway uses an internal foil cellular antenna and an external 2.4 GHz Wi-Fi
 | Regional restrictions and simultaneous transmission | **PENDING** — establish permitted countries, radio combinations and installation restrictions |
 | RF exposure and antenna-to-person separation | **PENDING** — use final assessment and authorization conditions; no generic separation distance is specified |
 
-The LLSE datasheet does not specify RF output power. No value from a different A7670G hardware revision has been substituted. Module supply-voltage and temperature limits are also not finished-gateway ratings; the specified USB-C input rating is 5 V DC, 2 A; enclosure operating limits remain to be confirmed.
+The LLSE datasheet does not specify RF output power. No value from a different A7670G hardware revision has been substituted. Module supply-voltage and temperature limits are also not finished-gateway ratings; see the [nameplate](#nameplate) for the proposed USB-C rating. Enclosure operating limits remain to be confirmed.
 
 ## Safety and installation {#safety}
 
@@ -161,4 +173,5 @@ LED meanings are application-specific; consult the documentation supplied by you
 
 | Revision | Date | Scope |
 | --- | --- | --- |
+| 0.12 | 2026-12-22 | Added draft bottom nameplate and updated the power connections and A7670G designation from the November schematic. |
 | 0.9 | 2026-10-12 | Pre-release manual covering product identification, hardware and radio information, intended use, user-developed firmware and safety; remaining production details and regulatory review pending |
